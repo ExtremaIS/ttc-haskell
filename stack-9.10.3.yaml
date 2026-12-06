@@ -1,4 +1,4 @@
-resolver: lts-24.59
+resolver: lts-24.70
 
 packages:
   - ./ttc
