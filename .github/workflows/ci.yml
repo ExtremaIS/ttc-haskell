@@ -241,7 +241,7 @@ jobs:
           path: ~/.stack
           key: ${{ steps.cache-stack.outputs.cache-primary-key }}
 
-  test-ghc884-cabal3000:
+  test-ghc884-cabal31020:
     name: Cabal ${{ matrix.cabal }} (GHC ${{ matrix.ghc }})
     runs-on: ${{ matrix.os }}
     strategy:
