@@ -1,4 +1,4 @@
-resolver: ghc-9.14.1
+resolver: ghc-9.14.2
 
 packages:
   - ./ttc
@@ -13,7 +13,8 @@ extra-deps:
   - optparse-applicative-0.19.0.0
   - prettyprinter-1.7.2
   - prettyprinter-ansi-terminal-1.1.4
-  - tagged-0.8.10
-  - tasty-1.5.4
+  - tagged-0.9
+  - tasty-1.5.5
   - tasty-hunit-0.10.2
+  - terminal-size-0.3.4
   - text-short-0.1.6.1

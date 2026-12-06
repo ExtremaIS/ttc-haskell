@@ -31,7 +31,7 @@ jobs:
           - "9.8.4"
           - "9.10.3"
           - "9.12.4"
-          - "9.14.1"
+          - "9.14.2"
     steps:
       - name: "checkout"
         uses: actions/checkout@v6
@@ -152,7 +152,7 @@ jobs:
         name: "ttc lower bounds: examples"
         run: cabal build ttc-examples $CABAL_OPTS
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: setup environment"
         run: |
           cabal clean
@@ -160,13 +160,13 @@ jobs:
           CABAL_OPTS="--project-file=cabal-ttc-bounds-upper.project"
           echo "CABAL_OPTS=${CABAL_OPTS}" | tee -a "${GITHUB_ENV}"
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: configure build"
         run: |
           cabal configure $CABAL_OPTS --enable-tests --enable-benchmarks --disable-documentation
           cabal build ttc ttc-examples --dry-run $CABAL_OPTS
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: restore cache"
         uses: actions/cache/restore@v5
         id: cache-ttc-bounds-upper
@@ -177,30 +177,30 @@ jobs:
           key: ${{ env.key }}-${{ hashFiles('**/plan.json') }}
           restore-keys: ${{ env.key }}-
 
-      - if: ${{ matrix.ghc == '9.14.1' && !steps.cache-ttc-bounds-upper.outputs.cache-hit }}
+      - if: ${{ matrix.ghc == '9.14.2' && !steps.cache-ttc-bounds-upper.outputs.cache-hit }}
         name: "ttc upper bounds: install dependencies"
         run: cabal build ttc ttc-examples $CABAL_OPTS --only-dependencies
 
-      - if: ${{ matrix.ghc == '9.14.1' && !steps.cache-ttc-bounds-upper.outputs.cache-hit }}
+      - if: ${{ matrix.ghc == '9.14.2' && !steps.cache-ttc-bounds-upper.outputs.cache-hit }}
         name: "ttc upper bounds: save cache"
         uses: actions/cache/save@v5
         with:
           path: ${{ steps.setup.outputs.cabal-store }}
           key: ${{ steps.cache-ttc-bounds-upper.outputs.cache-primary-key }}
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: build"
         run: cabal build ttc $CABAL_OPTS
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: test"
         run: cabal test ttc $CABAL_OPTS
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: haddock"
         run: cabal haddock ttc $CABAL_OPTS
 
-      - if: matrix.ghc == '9.14.1'
+      - if: matrix.ghc == '9.14.2'
         name: "ttc upper bounds: examples"
         run: cabal build ttc-examples $CABAL_OPTS
 
